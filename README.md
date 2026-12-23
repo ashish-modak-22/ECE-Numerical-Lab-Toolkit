@@ -430,3 +430,147 @@ EngineeringVisualization.plot_continuous_signal(
 )
 ```
 ---
+### Problem 4: Energy dissipated in a resistor
+ 
+A voltage `10·e^(−t)` V is applied across 100 Ω for 5 seconds.
+ 
+```python
+import numpy as np
+from ece_numerical_lab import NumericalAnalysis
+ 
+energy = NumericalAnalysis.integrate(lambda t: (10 * np.exp(-t))**2 / 100, 0, 5)
+print(f"{energy:.4f} J")   # 0.5000 J
+```
+ 
+### Problem 5: Maximum power transfer
+ 
+Find the load resistance that receives the most power from a source.
+ 
+```python
+import sympy as sp
+from ece_numerical_lab import SymbolicMath
+ 
+V, Rs, RL = sp.symbols("V Rs RL", positive=True)
+power = V**2 * RL / (Rs + RL)**2
+ 
+slope = SymbolicMath.differentiate(power, RL)
+print(SymbolicMath.solve_equation(SymbolicMath.simplify(slope), RL))   # [Rs]
+```
+ 
+### Problem 6: Sensor calibration
+ 
+Fit `voltage = gain × temperature + offset` to measured readings.
+ 
+```python
+from ece_numerical_lab import LinearAlgebra
+ 
+temperature = [0, 25, 50, 75, 100]
+voltage = [0.02, 0.27, 0.51, 0.77, 1.01]
+ 
+A = [[t, 1] for t in temperature]
+gain, offset = LinearAlgebra.solve_least_squares(A, voltage)
+print(f"gain = {gain:.5f} V/°C, offset = {offset:.4f} V")
+# gain = 0.00992 V/°C, offset = 0.0200 V
+```
+ 
+### Problem 7: Stability of a system
+ 
+A continuous-time linear system is asymptotically stable when every eigenvalue has a negative real part.
+ 
+```python
+from ece_numerical_lab import LinearAlgebra
+ 
+eigenvalues = LinearAlgebra.calculate_eigenvalues([[0, 1], [-10, -100]])
+print("Stable" if all(eigenvalues.real < 0) else "Not stable")   # Stable
+```
+ 
+### Problem 8: Reading between datasheet points
+ 
+The values here are illustrative, not from a particular datasheet.
+ 
+```python
+from ece_numerical_lab import NumericalAnalysis
+ 
+temperature = [0, 25, 50, 75]
+resistance = [32.6, 10.0, 3.6, 1.5]   # kilo-ohms
+ 
+print(NumericalAnalysis.interpolate(temperature, resistance, 37.5))   # 6.8
+```
+ 
+---
+ 
+## 🧪 Example Scripts
+ 
+Install the package first, then run these from the project folder.
+ 
+| Command | Demonstrates |
+|---|---|
+| `python examples/matrix_solver.py` | Solving two simultaneous equations (x = 1.80, y = 1.40) |
+| `python examples/numerical_integration.py` | Integral of sin(x) from 0 to π, compared with the exact value 2 |
+| `python examples/rc_circuit.py` | RC charging curve: 5 V, 1 kΩ, 1000 µF, time constant 1 s |
+| `python examples/signal_analysis.py` | A composite 5 Hz + 15 Hz signal sampled at 1000 Hz |
+| `python examples/experimental_data.py` | CSV import, cleaning, statistics and export |
+ 
+`experimental_data.py` overwrites `examples/exported_measurements.csv` each time it runs.
+ 
+---
+ 
+## ✅ Testing
+ 
+The project has **31 tests** covering all five modules.
+ 
+```bash
+pip install pytest
+python -m pytest
+```
+ 
+---
+ 
+## 🛠 Troubleshooting
+ 
+| Problem | Solution |
+|---|---|
+| `ModuleNotFoundError: ece_numerical_lab` | Activate the right environment and run `pip install .` |
+| `ModuleNotFoundError: scipy.differentiate` | Upgrade SciPy: `pip install -U "scipy>=1.15"` |
+| No plot window appears | Use a desktop session or a Jupyter notebook with a graphical Matplotlib backend |
+| PowerShell blocks activation | Run `Set-ExecutionPolicy -Scope Process RemoteSigned`, then activate again |
+ 
+---
+ 
+## ⚠ Limitations
+ 
+- This is an early version (0.1.0) intended for learning and quick analysis. Verify results independently before using them in safety-critical design.
+- `NumericalAnalysis.differentiate` and `integrate` return only the estimate, without reporting the error or convergence status.
+- Plot methods display figures but do not return or save them.
+- `handle_missing_values` does not fill non-numeric columns.
+ 
+---
+ 
+## 🗺 Roadmap
+ 
+Ideas for future versions (not yet implemented):
+ 
+- [ ] FFT and frequency-spectrum analysis
+- [ ] Digital filter design
+- [ ] Bode and pole-zero plots
+- [ ] Option to save plots to files
+- [ ] Publish on PyPI
+ 
+---
+ 
+## 🤝 Contributing
+ 
+1. Fork the repository.
+2. Create a branch: `git checkout -b feature/my-feature`
+3. Make your changes and add tests.
+4. Run `python -m pytest`.
+5. Commit, push and open a pull request.
+ 
+---
+ 
+## 📄 License and Author
+ 
+**License:** not yet specified.
+ 
+**Author:** *Ashish Modak*, [GitHub profile](https://github.com/ashish-modak-22)
+ 
