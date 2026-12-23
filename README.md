@@ -247,3 +247,92 @@ python -c "import ece_numerical_lab; print('Installed successfully')"
 ```
  
 ---
+## ⚡ Quick Start
+ 
+Create a file `demo.py` anywhere:
+ 
+```python
+from ece_numerical_lab import LinearAlgebra
+ 
+solution = LinearAlgebra.solve_linear_system([[2, 1], [1, 3]], [5, 6])
+print(solution)  # [1.8 1.4]
+```
+ 
+```bash
+python demo.py
+```
+ 
+```mermaid
+sequenceDiagram
+    actor User
+    participant Script as demo.py
+    participant Lab as LinearAlgebra
+    participant NumPy
+    User->>Script: python demo.py
+    Script->>Lab: solve_linear_system(A, b)
+    Lab->>Lab: Validate types and shapes
+    alt Input is invalid
+        Lab-->>Script: raise ValueError
+    else Input is valid
+        Lab->>NumPy: np.linalg.solve(A, b)
+        NumPy-->>Lab: solution
+        Lab-->>Script: solution
+    end
+    Script-->>User: Printed result
+```
+ 
+---
+ 
+## 📚 Module Guide and API Reference
+ 
+### 1. `LinearAlgebra`
+ 
+| Method | Returns | Typical engineering use |
+|---|---|---|
+| `solve_linear_system(A, b)` | Solution of Ax = b | Mesh and nodal analysis |
+| `calculate_determinant(A)` | Determinant | Checking whether a system has a unique solution |
+| `calculate_inverse(A)` | Inverse matrix | Converting Z-parameters to Y-parameters |
+| `calculate_eigenvalues(A)` | Eigenvalues | Stability of state-space systems |
+| `calculate_eigenvectors(A)` | `(eigenvalues, eigenvectors)` | Modal analysis |
+| `solve_least_squares(A, b)` | Best-fit solution | Sensor calibration and curve fitting |
+ 
+Invalid input, such as a non-square matrix or mismatched sizes, raises `ValueError`. `solve_least_squares` accepts non-square matrices.
+ 
+### 2. `NumericalAnalysis`
+ 
+| Method | Returns | Typical engineering use |
+|---|---|---|
+| `differentiate(function, x, tolerance=1e-10)` | `float` | Inductor voltage from current, rate of change |
+| `integrate(function, a, b)` | `float` | Energy, charge, average and RMS values |
+| `interpolate(x, y, x_new, method="linear")` | Array | Reading between datasheet points |
+| `solve_ode(function, t_span, y0, t_eval=None, method="RK45")` | SciPy result (`.t`, `.y`) | RC, RL and RLC transients |
+ 
+Interpolation methods are `linear`, `nearest`, `quadratic` and `cubic`. The known `x` values must be strictly increasing, and values outside their range are rejected. `quadratic` needs at least 3 points and `cubic` at least 4.
+ 
+### 3. `SymbolicMath`
+ 
+Works with SymPy expressions and gives exact formulas.
+ 
+| Method | Purpose |
+|---|---|
+| `differentiate(expression, varibale)` | Derivative |
+| `integrate(expression, variable)` | Indefinite integral (without the constant) |
+| `simplify(expression)` | Simplify |
+| `expand(expression)` | Expand brackets |
+| `factor(expression)` | Factorise, for example to find poles and zeros |
+| `solve_equation(expression, variable)` | Solve `expression = 0` |
+| `solve_ode(equation, function)` | Exact ODE solution |
+ 
+> Note: the parameter of `differentiate` is currently spelled `varibale`. Pass it positionally.
+ 
+### 4. `EngineeringVisualization`
+ 
+| Method | Draws |
+|---|---|
+| `plot_continuous_signal(time, signal, title, xlabel, ylabel)` | Analog waveform |
+| `plot_discrete_signal(samples, signal, title, xlabel, ylabel)` | Stem plot of a sampled signal |
+| `plot_rc_response(time, voltage, response_type="Charging")` | Capacitor charging or discharging curve |
+| `plot_subplots(time, signals, labels, title)` | Several signals stacked vertically |
+| `plot_error_bars(x, y, errors, title, xlabel, ylabel)` | Measurements with uncertainty |
+ 
+The `title`, `xlabel` and `ylabel` arguments are optional. Each method opens a plot window.
