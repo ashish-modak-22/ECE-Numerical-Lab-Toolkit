@@ -150,3 +150,100 @@ classDiagram
 ```
  
 ---
+## 📂 Project Structure
+ 
+```text
+.
+├── ece_numerical_lab/          # The package
+│   ├── __init__.py             # Exposes the five classes
+│   ├── linear_algebra.py
+│   ├── numerical_analysis.py
+│   ├── symbolic_math.py
+│   ├── visualization.py
+│   └── data_analysis.py
+├── examples/                   # Runnable demonstrations
+│   ├── matrix_solver.py
+│   ├── numerical_integration.py
+│   ├── rc_circuit.py
+│   ├── signal_analysis.py
+│   ├── experimental_data.py
+│   ├── sample_measurements.csv     # Input data
+│   └── exported_measurements.csv   # Generated output
+├── tests/                      # One test file per module
+├── pyproject.toml              # Package metadata and build settings
+├── requirements.txt            # Runtime dependencies
+├── LICENSE
+└── README.md
+```
+ 
+---
+ 
+## 🚀 Installation
+ 
+This package is **not published on PyPI**, so `pip install ece-numerical-lab` will not install this project. Use one of the methods below.
+ 
+```mermaid
+flowchart TD
+    Q{"What do you want to do?"}
+    Q -->|"Try or develop it"| A["Clone, then pip install -e ."]
+    Q -->|"Just use it"| B["pip install from GitHub URL"]
+    Q -->|"Share it offline"| C["Build a .whl file and send it"]
+    A --> R["import ece_numerical_lab"]
+    B --> R
+    C --> R
+```
+ 
+**Prerequisites:** Python 3.10 or newer and pip. Git is needed for Methods 1 and 2.
+ 
+> Replace `<your-username>/<repo-name>` with the real GitHub path.
+ 
+### Step 0: Create a virtual environment (recommended)
+ 
+```bash
+python -m venv .venv
+ 
+# Windows (PowerShell)
+.venv\Scripts\Activate.ps1
+ 
+# Linux / macOS
+source .venv/bin/activate
+```
+ 
+### Method 1: Clone and install (for development)
+ 
+```bash
+git clone https://github.com/<your-username>/<repo-name>.git
+cd <repo-name>
+pip install -e .
+```
+ 
+The `-e` (editable) option means your code changes take effect without reinstalling. If you downloaded a ZIP instead, extract it, open a terminal in the folder containing `pyproject.toml`, and run `pip install .`
+ 
+### Method 2: Install directly from GitHub
+ 
+```bash
+pip install git+https://github.com/<your-username>/<repo-name>.git
+```
+ 
+### Method 3: Build a wheel and share it
+ 
+```bash
+pip install build
+python -m build
+```
+ 
+This creates `dist/ece_numerical_lab-0.1.0-py3-none-any.whl`. Send that file to anyone, who can then run:
+ 
+```bash
+pip install ece_numerical_lab-0.1.0-py3-none-any.whl
+```
+ 
+The computer still needs internet access (or a local package cache) to fetch the dependencies.
+ 
+### Verify the installation
+ 
+```bash
+python -c "import ece_numerical_lab; print('Installed successfully')"
+```
+ 
+---
