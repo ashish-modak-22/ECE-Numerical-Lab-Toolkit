@@ -56,3 +56,97 @@ flowchart LR
 ```
  
 ---
+
+## ✨ Features
+ 
+| Module | Class | What it does |
+|---|---|---|
+| Linear algebra | `LinearAlgebra` | Linear systems, determinant, inverse, eigenvalues and eigenvectors, least squares |
+| Numerical analysis | `NumericalAnalysis` | Differentiation, integration, interpolation, ODE solving |
+| Symbolic mathematics | `SymbolicMath` | Differentiate, integrate, simplify, expand, factor, solve equations and ODEs |
+| Visualization | `EngineeringVisualization` | Continuous and discrete signals, RC response, subplots, error bars |
+| Experimental data | `ExperimentalDataAnalysis` | CSV import and export, missing-value handling, statistics |
+ 
+---
+ 
+## 🧰 Tech Stack
+ 
+| Tool | Role in this project |
+|---|---|
+| **Python 3.10+** | Programming language |
+| **NumPy** | Arrays, matrices and linear algebra |
+| **SciPy 1.15+** | `derivative`, `quad`, `solve_ivp`, `interp1d` |
+| **SymPy** | Exact symbolic mathematics |
+| **pandas** | Tables and CSV files |
+| **Matplotlib** | Plots |
+| **pytest** | Automated tests (development only) |
+| **setuptools** | Packaging, configured in `pyproject.toml` |
+ 
+---
+ 
+## 🏗 Architecture
+ 
+### Package and dependencies
+ 
+```mermaid
+flowchart TD
+    U["Your script / notebook"] --> I["ece_numerical_lab<br/>__init__.py"]
+    I --> LA["linear_algebra.py"]
+    I --> NA["numerical_analysis.py"]
+    I --> SM["symbolic_math.py"]
+    I --> VI["visualization.py"]
+    I --> DA["data_analysis.py"]
+    LA --> NP["NumPy"]
+    NA --> NP
+    NA --> SC["SciPy"]
+    SM --> SY["SymPy"]
+    VI --> NP
+    VI --> MP["Matplotlib"]
+    DA --> PD["pandas"]
+```
+ 
+### Classes and methods
+ 
+All methods are static, so you call them directly on the class without creating an object.
+ 
+```mermaid
+classDiagram
+    class LinearAlgebra {
+        +solve_linear_system(A, b)
+        +calculate_determinant(A)
+        +calculate_eigenvalues(A)
+        +calculate_eigenvectors(A)
+        +calculate_inverse(A)
+        +solve_least_squares(A, b)
+    }
+    class NumericalAnalysis {
+        +differentiate(function, x, tolerance)
+        +integrate(function, a, b)
+        +interpolate(x, y, x_new, method)
+        +solve_ode(function, t_span, y0, t_eval, method)
+    }
+    class SymbolicMath {
+        +differentiate(expression, varibale)
+        +integrate(expression, variable)
+        +simplify(expression)
+        +expand(expression)
+        +factor(expression)
+        +solve_equation(expression, variable)
+        +solve_ode(equation, function)
+    }
+    class EngineeringVisualization {
+        +plot_continuous_signal(time, signal)
+        +plot_discrete_signal(samples, signal)
+        +plot_rc_response(time, voltage, response_type)
+        +plot_subplots(time, signals, labels)
+        +plot_error_bars(x, y, errors)
+    }
+    class ExperimentalDataAnalysis {
+        +import_csv(file_path)
+        +export_csv(data, file_path)
+        +handle_missing_values(data)
+        +calculate_statistics(data)
+    }
+```
+ 
+---
