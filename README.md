@@ -195,8 +195,6 @@ flowchart TD
  
 **Prerequisites:** Python 3.10 or newer and pip. Git is needed for Methods 1 and 2.
  
-> Replace `<your-username>/<repo-name>` with the real GitHub path.
- 
 ### Step 0: Create a virtual environment (recommended)
  
 ```bash
@@ -212,8 +210,8 @@ source .venv/bin/activate
 ### Method 1: Clone and install (for development)
  
 ```bash
-git clone https://github.com/<your-username>/<repo-name>.git
-cd <repo-name>
+git clone https://github.com/ashish-modak-22/ECE-Numerical-Lab-Toolkit.git
+cd ECE-Numerical-Lab-Toolkit
 pip install -e .
 ```
  
@@ -222,7 +220,7 @@ The `-e` (editable) option means your code changes take effect without reinstall
 ### Method 2: Install directly from GitHub
  
 ```bash
-pip install git+https://github.com/<your-username>/<repo-name>.git
+pip install git+https://github.com/ashish-modak-22/ECE-Numerical-Lab-Toolkit.git
 ```
  
 ### Method 3: Build a wheel and share it
@@ -521,7 +519,7 @@ The project has **31 tests** covering all five modules.
  
 ```bash
 pip install pytest
-python -m pytest
+python -m pytest -v
 ```
  
 ---
