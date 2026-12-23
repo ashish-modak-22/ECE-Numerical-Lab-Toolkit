@@ -336,3 +336,97 @@ Works with SymPy expressions and gives exact formulas.
 | `plot_error_bars(x, y, errors, title, xlabel, ylabel)` | Measurements with uncertainty |
  
 The `title`, `xlabel` and `ylabel` arguments are optional. Each method opens a plot window.
+
+---
+ 
+### 5. `ExperimentalDataAnalysis`
+ 
+| Method | Purpose |
+|---|---|
+| `import_csv(file_path)` | Load a CSV file into a DataFrame |
+| `export_csv(data, file_path)` | Save a DataFrame without the index column |
+| `handle_missing_values(data)` | Fill missing numeric values with the column mean (returns a copy) |
+| `calculate_statistics(data)` | Mean, median (`50%`), standard deviation and variance |
+ 
+```mermaid
+flowchart LR
+    A[("Lab CSV")] --> B["import_csv"]
+    B --> C["handle_missing_values"]
+    C --> D["calculate_statistics"]
+    C --> E["export_csv"]
+    E --> F[("Cleaned CSV")]
+    D --> G["Lab report"]
+```
+ 
+---
+ 
+## 🔧 Real-World Engineering Problems
+ 
+```mermaid
+mindmap
+  root((ECE Numerical Lab))
+    Circuits
+      Mesh analysis
+      AC phasors
+      RC and RLC transients
+    Power and energy
+      Resistor energy
+      Maximum power transfer
+    Instrumentation
+      Sensor calibration
+      Datasheet lookup
+      Lab statistics
+    Signals and control
+      Waveform plots
+      Sampling
+      Stability
+```
+ 
+Each snippet below runs on its own after installation.
+ 
+### Problem 1: Mesh currents in a DC circuit
+ 
+Two loops satisfy `10·I1 − 4·I2 = 12` and `−4·I1 + 9·I2 = 0`.
+ 
+```python
+from ece_numerical_lab import LinearAlgebra
+ 
+I = LinearAlgebra.solve_linear_system([[10, -4], [-4, 9]], [12, 0])
+print(I.round(4))   # [1.4595 0.6486]  (amperes)
+```
+ 
+### Problem 2: AC circuit with phasors
+ 
+Complex numbers work too, so reactances can be written with `j`.
+ 
+```python
+from ece_numerical_lab import LinearAlgebra
+ 
+Z = [[10 + 5j, -5j], [-5j, 8 - 2j]]
+V = [10, 0]
+I = LinearAlgebra.solve_linear_system(Z, V)
+print(abs(I).round(4))   # current magnitudes in amperes
+```
+ 
+### Problem 3: Series RLC transient
+ 
+For a 5 V step with R = 10 Ω, L = 0.1 H and C = 1000 µF:
+ 
+```python
+import numpy as np
+from ece_numerical_lab import NumericalAnalysis, EngineeringVisualization
+ 
+R, L, C, Vs = 10, 0.1, 1000e-6, 5
+ 
+def rlc(t, state):
+    vc, i = state
+    return [i / C, (Vs - R * i - vc) / L]
+ 
+t = np.linspace(0, 0.2, 500)
+result = NumericalAnalysis.solve_ode(rlc, (0, 0.2), [0, 0], t_eval=t)
+ 
+EngineeringVisualization.plot_continuous_signal(
+    result.t, result.y[0], title="Capacitor voltage", ylabel="Voltage (V)"
+)
+```
+---
