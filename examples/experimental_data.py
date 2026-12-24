@@ -12,8 +12,7 @@ def main():
     data = ExperimentalDataAnalysis.import_csv(input_file)
 
     print("Original Experimental Data")
-    print("--------------------------")
-    print(data)
+    print("\n",data)
 
     # Handle missing values
     processed_data = ExperimentalDataAnalysis.handle_missing_values(data)
@@ -24,8 +23,7 @@ def main():
     )
 
     print("\nStatistical Analysis")
-    print("--------------------")
-    print(statistics)
+    print("\n", statistics)
 
     # Export processed measurements
     ExperimentalDataAnalysis.export_csv(
